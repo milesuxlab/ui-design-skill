@@ -5,8 +5,8 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
-const { chromium } = require('playwright');
-const { parseArgs, inspectPage, inspectBottom, hasFailure, run } = require('../check-mobile.cjs');
+const { chromium } = require('../playwright-runtime.cjs');
+const { parseArgs, inspectPage, inspectBottom, inspectDialog, hasFailure, run } = require('../check-mobile.cjs');
 const fixture = path.join(__dirname, 'fixtures/mobile-check.html');
 let browser, output;
 before(async () => {
@@ -62,6 +62,46 @@ test('缺失选择器不冒充通过，未请求的检查保持未请求', async
   const c = await inspectPage(browser, { input: fixture, height: 740, out: output }, 375, 1);
   assert.equal(c.dialog.status, 'not-requested');
   assert.equal(c.bottomNavigation.status, 'not-requested');
+});
+
+test('点击后异步挂载的弹窗可关闭、卸载并回焦，隐藏模板不会造成误报', async () => {
+  const page = await browser.newPage({ viewport: { width: 375, height: 812 } });
+  try {
+    await page.setContent(`<button id="open">打开</button>
+      <script>document.querySelector('#open').onclick = () => requestAnimationFrame(() => {
+        const dialog = document.createElement('dialog');
+        dialog.innerHTML = '<button>完成</button>';
+        dialog.onclose = () => dialog.remove();
+        document.body.append(dialog);
+        dialog.showModal();
+      });</script>`);
+    for (const hiddenTemplate of [false, true]) {
+      if (hiddenTemplate) await page.evaluate(() => document.body.append(document.createElement('dialog')));
+      const result = await inspectDialog(page, { dialogTrigger: '#open', dialog: 'dialog' });
+      assert.equal(result.status, 'pass', JSON.stringify(result));
+      assert.equal(result.escapeClosed, true);
+      assert.equal(result.focusReturned, true);
+    }
+  } finally { await page.close(); }
+});
+
+test('依次区分触发器不唯一、多个可见弹窗与未显示弹窗', async () => {
+  const page = await browser.newPage();
+  const selectors = { dialogTrigger: 'button', dialog: 'dialog' };
+  try {
+    await page.setContent('<button>打开</button><button>打开</button>');
+    const triggers = await inspectDialog(page, selectors);
+    assert.equal(triggers.status, 'fail');
+    assert.equal(triggers.triggerMatches, 2);
+    await page.setContent(`<button onclick="document.querySelectorAll('dialog').forEach(d => d.show())">打开</button><dialog></dialog><dialog></dialog>`);
+    const multiple = await inspectDialog(page, selectors);
+    assert.equal(multiple.status, 'fail');
+    assert.equal(multiple.visibleMatches, 2);
+    await page.setContent('<button>打开</button><dialog></dialog>');
+    const missing = await inspectDialog(page, selectors);
+    assert.equal(missing.status, 'fail');
+    assert.equal(missing.visibleMatches, 0);
+  } finally { await page.close(); }
 });
 
 test('弹窗超出视口会被标记失败', async () => {

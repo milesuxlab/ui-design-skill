@@ -31,15 +31,19 @@ Completion: the initial viewport has a clear task and priority; required detail 
 
 ## Use the original as a visual baseline
 
-For an existing design the user wants to improve, inspect the original at the target phone width before constructing the new screen. Identify what makes it work visually and where it falls short. Tag specific relationships that need to carry through, such as how background color supports surfaces, the spacing rhythm between sections, or how two card treatments make a comparison recognizable. State the named visual problem the redesign should improve and how it will be visible.
+For an existing design the user wants to improve, inspect the original at the target device or content-container width before constructing the new screen. Identify what makes it work visually and where it falls short. Tag specific relationships that need to carry through, such as how background color supports surfaces, the spacing rhythm between sections, or how two card treatments make a comparison recognizable. State the named visual problem the redesign should improve and how it will be visible.
 
-For a substantial redesign or a rejected composition, sketch a baseline-led revision and a genuinely different arrangement of the same content. Compare their focal point, section rhythm, and how they support the primary task. Render the strongest representative screen first. If the comparison reveals a compositional regression, revise the grouping or select the stronger arrangement before expanding. Use the explicitly requested direction when the user has chosen one.
+When there is a genuine tradeoff, consider a baseline-led revision and a different arrangement of the same content. Sketch the disputed region only if needed. Compare their focal point, section rhythm, and how they support the primary task. Render the strongest representative screen first. If the comparison reveals a compositional regression, revise the grouping or select the stronger arrangement before expanding. Use the explicitly requested direction when the user has chosen one.
 
 For example, a boutique report may already have a distinctive cool-to-warm canvas and a coherent icon family. If the performance area looks like several unrelated modules, simplify its internal hierarchy while keeping the visual relationship between the canvas, surfaces, and customer cohorts. A compact table makes comparison faster only when that gain warrants the change in visual density and rhythm.
 
 ## Give the product one deliberate visual voice
 
 Translate the audience, use scene, brand, and content into choices rather than an aesthetic adjective. Establish a palette strategy, typographic hierarchy, and one memorable element; let the rest support operation. Identity can come from restrained typography, a characteristic navigation surface, imagery, or a meaningful layout detail. It need not mean a large hero, a dark theme, luxury styling, or a new font download.
+
+Separate approved brand rules from colors that happen to occur in a screenshot. Trace a proposed signature to the product, its materials or the way people use it. Translate that evidence into a restrained choice of structure, type, edges or image treatment. For example a craft detail could shape the edge of a summary area while the plot stays clean. Keep it only if it works with real content at the narrow size. Do not invent an official mark or assume that luxury requires a particular palette.
+
+Temporarily ignore the logo. Which remaining choice makes this product recognizable? Then ignore the decoration. Is the main value or action still unmistakable? For a dense operational tool, consistency with adjacent screens may be the strongest identity. Keep brand accents distinct from success, warning, selection and series colors. Test negative and neutral values on the most prominent surface.
 
 Name the actual available typefaces and fallbacks. Decide Chinese, Latin, and numeric roles together; small data labels need readability more than personality. Choose size and weight steps, and aligned tabular numerals where values are compared. Brand-bearing display text may use a different family when the product earns it.
 
@@ -53,7 +57,7 @@ Before building, review the compact plan from SKILL.md against these common defa
 | Decorative ranks, all-caps labels, or metadata strings | Using labels and markers only for real meaning; keeping business names intact |
 | A stylish header that displaces useful content | Putting the primary task and relevant context back in the first viewport |
 
-These are diagnostic examples, not universal bans. Existing accepted systems and explicit user choices win. The plan is ready when its distinctive decision has a product reason, the surrounding UI remains quiet and readable, and structure fits the mobile task. Share only the decisions that help the user assess the result.
+These are diagnostic examples, not universal bans. Existing accepted systems and explicit user choices win. The plan is ready when its distinctive decision has a product reason, the surrounding UI remains quiet and readable, and structure fits the task and device. Share only the decisions that help the user assess the result.
 
 ## Turn direction into tokens
 

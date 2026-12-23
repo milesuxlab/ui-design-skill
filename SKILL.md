@@ -1,11 +1,11 @@
 ---
 name: ui-design-skill
-description: 设计、优化和评审手机 App、移动 Web 及 PC 端 SaaS 管理后台/桌面工作台（mobile app UI, iOS, Android, mobile web, PC SaaS, admin dashboard, B2B portal, Figma, report, UI review），支持参考图转译、桌面与移动报表设计/适配，以及 Figma、HTML、原生/Web 工程交付。侧重内容范围、信息架构、端侧结构与可验证交付；纯指标文档及普通营销网站/平面海报使用对应工作流。
+description: 设计和优化手机 App、移动 Web、PC SaaS 后台与 Dashboard（iOS、Android、工作台、数据看板）。用于截图重设计、跨端报表适配、静态 HTML、交互原型、可编辑 Figma 稿及项目实现。按目标设备检查品牌表现、信息完整性和任务可用性。纯评审优先走评审流程，营销海报与纯指标文档另选。
 ---
 
 # UI App & PC SaaS Design
 
-Focus on clear information hierarchy, readable real content, and usable task flows across mobile apps, mobile web, and desktop PC SaaS/admin workbenches. Create an experience that people can inspect, continue editing, and operate when an interactive artifact is requested. Preserve the user's product, platform, accepted choices, and requested scope. Public references and other skills inform decisions; they do not replace the brief or require a paid service.
+Design from the decision or action the screen must support. Keep the brief, evidence, brand and output surface together. Read only guidance that affects the requested work.
 
 ## Hard Rules
 
@@ -18,16 +18,16 @@ Focus on clear information hierarchy, readable real content, and usable task flo
 
 ## Route the request and deliverable
 
-Inspect supplied screens, files, and project conventions. Choose the action first, then use the delivery table for the requested output. The numbered sections support the selected route.
+Select the task and medium independently. A screenshot supplies evidence. It does not identify the write destination or imply an interactive prototype.
 
 | Action | Working path |
 |---|---|
 | New app or substantial redesign | Core journey → resolve open design decisions → render and validate a representative screen in §4 → apply the validated system to the remaining screens |
 | New or redesigned PC SaaS / admin workbench | Read [pc-saas-workbench.md](references/pc-saas-workbench.md) → inspect existing navigation IA (primary/secondary rails, topbar, role scope) and local tokens → resolve menu placement rationale, filter/table/KPI density, and action hierarchy → validate one representative desktop screen (e.g., 1440×900) in §4 before expanding |
-| Desktop analytics, Dashboard or KPI report | Read [dashboard-design.md](references/dashboard-design.md) for metric definitions, comparison, linked filters and drill-down. Apply desktop workbench layout as relevant. |
+| Desktop analytics, Dashboard or KPI report | Use [dashboard-design.md](references/dashboard-design.md) to reconcile scope and measures before layout, choose the decision metric, and verify the result. Include filters or drill-down only when in scope. |
 | Local revision or polish | Find the affected element and shared dependencies → make the smallest coherent change in the existing artifact → compare the affected region at the same viewport and verify affected behavior. Preserve accepted content, visual identity, business relationships, and interactions outside the change. Start here even when design documentation is absent. |
 | New mobile report or desktop-to-mobile report adaptation | Read [mobile-reports.md](references/mobile-reports.md) → identify visible metrics, calculation grain, and comparison relationships → choose the first-view decision and any drill-down → validate the representative screen in §4 and verify the displayed data independently |
-| Reference translation | Inspect supplied images → extract visual rules → original composition → compare |
+| Screenshot / reference | For replication preserve specified geometry and content. For redesign inventory required content first, identify what can change and compare the result at matched scale. |
 | Review only | Use review-ui-design if available for standalone reviews, respecting the requested depth. Otherwise use evidence → prioritized findings and corrections; do not implement a rebuild |
 | Prototype-to-code handoff | Inspect prototype source and behavior → map to existing components/state/data → implement and verify the requested scope |
 | Portfolio | Improve product logic and screen selection before presentation; do not invent research or outcomes |
@@ -35,32 +35,23 @@ Inspect supplied screens, files, and project conventions. Choose the action firs
 | Requested output | Delivery route |
 |---|---|
 | Editable design document | Use the specified editor or existing document. Otherwise prefer available Figma tools, then another available editable editor |
-| Interactive preview in this conversation | Use the host's inline visualization capability (e.g., `generative_ui` when available) and its output contract. Do not substitute a Figma link or standalone site |
-| Standalone web prototype | Runnable HTML or the requested web stack, with reachable screens and local interactions |
+| Static HTML / “看版式” / “不需要交互” | Deliver the requested view as directly openable HTML. Keep the agreed data and visible states. Do not invent controls, interactions, routes or extra screens. On an existing app preserve unrelated behavior. |
+| Interactive preview in this conversation | Use the host’s inline preview and its sizing rules. |
+| Standalone interactive prototype | Use the requested web stack or runnable HTML. Exercise the promised flows and their return paths. |
 | Native or project implementation | Integrate with the existing framework and component system. A new runnable project is appropriate when requested |
 | Exploration or review | Supply the requested directions, screen map, annotations, or findings; a full app is unnecessary |
 
-Choose the medium by what the user needs to inspect. An existing project or design document establishes the destination. For an unspecified “optimize this page / show me a better version”, deliver an editable screen or an operable preview appropriate to the available environment; preserve any already accepted delivery format. Prefer Figma for editable design documents and HTML/the existing stack for runnable previews. Use a full-screen raster mockup when the user requests an image, visual exploration, or accepts that format; keep labels and controls editable for structured design/handoff work. Generating a picture is not completion of an editable or interactive page request.
+“HTML 就行” chooses the medium. Preserve any agreed behavior. For a visual redesign with no interactive request, start with a static rendering. “单页” permits scrolling unless one viewport is explicitly required. A single-file brief should open without a development server or missing dependencies.
 
-A clear output choice needs no reconfirmation. If an output is not specified, infer it from the task and existing artifacts; use the Figma preference for editable design work, not as a reason to override code or inline requests. If a required capability is unavailable, complete independent work, explain the specific limit, and distinguish any fallback from the requested output. Do not silently call HTML a native app or an editable Figma file.
+Use the user’s current destination or an existing artifact for this same product. Never reuse an unrelated design link from a prior task. For an unspecified redesign, infer an editable design or runnable preview from context. A raster mockup is appropriate for an image request or accepted exploration. If a required output is unavailable, make independent progress and explain the specific gap. Inspect uncertain writes before retrying.
 
-Start with the deliverable the user can review. A request to “先生成 HTML 看看” goes directly to that preview; editor discovery and design-system research are not substitute deliverables. Resolve only dependencies that affect the next useful result. After an uncertain external write, inspect the destination before resubmitting; continue independent work while a tool is unavailable.
-
-Read only the references for the chosen route:
-
-- Editable document (Figma / Penpot / etc.): [design-editor-delivery.md](references/design-editor-delivery.md).
-- PC SaaS / admin workbench / B2B portal: [pc-saas-workbench.md](references/pc-saas-workbench.md).
-- Standalone mobile HTML: [mobile-html-layout.md](references/mobile-html-layout.md). Inline previews use the host's embedding/layout rules instead; preserve the mobile usability checks that fit that surface.
-- Native behavior (iOS / Android): [native-platforms.md](references/native-platforms.md).
-- Engineering output or requested developer handoff: [implementation-handoff.md](references/implementation-handoff.md).
+Read the relevant delivery guide for [editable design](references/design-editor-delivery.md), [mobile HTML](references/mobile-html-layout.md), [native platforms](references/native-platforms.md), or [engineering handoff](references/implementation-handoff.md). For desktop HTML see the [browser checks](references/quality-gate.md#desktop-html-checks).
 
 ## Coordination with other skills and tools
 
-- **Brand / project asset packs (Style Lock)**: if the workspace or user context provides a `DESIGN.md`, `tokens.json`, or `taste-bank` / lessons file for the target product or brand, read it before making visual decisions and treat its palette, typography, geometry, and prohibitions as the authoritative Style Lock.
-- **`ui-ux-pro-max`** (when installed): use it as a second choice only after this skill and project evidence leave a specific decision unresolved (styles, palettes, font pairings, chart types); `ui-design-skill` owns mobile & PC SaaS content structure, navigation IA, task flows, delivery, and verification. Keep existing brand/accepted designs intact; for local edits query only the affected gap. Run its search script from its actual install directory, generate a full design system only when a new project lacks direction, and verify product/medium fit before adopting results.
-- **Sibling design skills** (when installed): for PC SaaS/admin workbenches and B2B portals, `ui-design-skill` remains the primary workflow (optionally pairing with `interface-design` for desktop craft checks); hand off static posters/artwork to `canvas-design`, and layer `web-design-guidelines` when a web UI/accessibility code audit is requested.
-- **Tool & optional skills**: before calling Figma MCP tools, load the matching prerequisite skill (e.g., `figma-use`, `figma-generate-design`, `figma-design-to-code`, `figma-swiftui`). Use optional visual/asset skills (such as `visual-reference-craft` or an Eagle skill) only if installed in the current environment; if absent, proceed with independent work without blocking and note any material gap.
-- **Unresolved layout/type/chart choices**: read [layout-decisions.md](references/layout-decisions.md). Design suggestions never override the user's delivery medium, data relationships, or requested scope.
+- Use current project assets, components, `DESIGN.md`, tokens and accepted decisions for this product. Distinguish approved rules from experiments or examples.
+- Consult [layout-decisions.md](references/layout-decisions.md) for specific layout, type or chart gaps. If still unresolved, query an installed `ui-ux-pro-max` from its actual directory for just that question. Check the result against the data relationship, brand and platform. Generate a whole system only for a new product without direction.
+- Keep this workflow primary for app and SaaS screens. Use `interface-design` for outstanding desktop details or `web-design-guidelines` for a requested code audit. Optional references, asset tools and Eagle must not block delivery. Use the official Figma prerequisites appropriate to the operation before editor calls.
 
 ## 1. Model the core journey
 
@@ -74,15 +65,11 @@ Read [interaction-model.md](references/interaction-model.md) when screens share 
 
 ## Separate reusable method from project design
 
-Keep task-independent decision rules in this skill; keep brand palettes, exact type scales, component geometry, page order, and accepted compositions in the current project's design system or notes. Derive project values from audience, content, platform, brand, and existing constraints. A successful case supplies evidence with a transfer boundary, not a default skin for future products.
-
-Before using supplied references, assign their role: business/content source, required visual reproduction, selectively adopted design evidence, or quality/comparison benchmark. Infer the role from the user's request and record it briefly; ask only if ambiguity materially changes the result. For independent design or comparison requests, derive the composition from the task and project system; use benchmark screens to evaluate outcomes rather than prescribe their section order or component arrangement. If already inspected, disclose that fact instead of claiming a blind comparison. Existing project conventions remain valid; originality does not require arbitrary novelty.
+Keep brand values and layout decisions in the current project. When using references, distinguish business facts, required fidelity, selective borrowing and quality benchmarks. For independent work derive the composition from the brief. A benchmark already seen cannot support a blind comparison. Resolve ambiguity from context unless the outcome would materially change.
 
 ## 2. Inspect references that resolve the design decision
 
-Read [reference-research.md](references/reference-research.md). Inspect the supplied screen or current implementation first; it may already provide sufficient visual evidence for a local change. For missing decisions, use relevant Eagle assets when available, then external mobile references. Select by user task, content density, and state rather than by visual category alone. Inspect the actual screen, not just names or search summaries.
-
-Keep a compact record of what each selected source contributes and its limits. Connect visible evidence to the affected design region and a comparison criterion. A strong supplied reference need not be supplemented to meet a quota. When none is accessible, proceed from the brief and established conventions, label the first direction as an assumption, and inspect the result; ask only if the missing source determines an essential fact that cannot be inferred. Never describe this fallback as reference-validated.
+Start with the supplied screen and current product. If a decision remains open, follow [reference-research.md](references/reference-research.md). Match device, task, content density and state. Prefer a comparable workbench for desktop and a real phone flow for mobile. Inspect the relevant surface before citing it. Keep the specific lesson and its limits. No source quota, paid service or separate research document is required.
 
 ## Check implementation feasibility
 
@@ -92,7 +79,7 @@ For a constrained editor or third-party BI reporting platform (e.g., PowerBI/Tab
 
 ## 3. Make concrete visual decisions
 
-For new designs or substantial visual changes, choose the hierarchy with [design-decision.md](references/design-decision.md), then read [visual-craft.md](references/visual-craft.md). Record actual decisions in the artifact or existing project notes; for small changes, record only the changed decisions:
+For new work or a substantial redesign, use [design-decision.md](references/design-decision.md) to select a composition, then apply [visual-craft.md](references/visual-craft.md). Use these prompts internally as relevant. Keep durable decisions in existing project notes or tokens. For small edits consider only what changes.
 
 ```text
 Product / primary journey / platform / delivery format:
@@ -105,15 +92,11 @@ Shared components and variants / relevant state ownership:
 Applicable acceptance criteria / simulation and integration boundaries:
 ```
 
-Before authoring new designs or substantial visual revisions, use the record above as a compact visual plan: actual semantic colors; named typefaces with Chinese/Latin/numeric roles and key sizes; a layout concept with a sketch when useful; and a product-specific source of identity. Review this plan against the brief before building: which decisions come from the product, which from inspected references, and which merely repeat a familiar template? Revise the generic choices and retain the final direction. For local polish, apply this check only to the affected choices. This is internal self-review, not a user approval step.
+Before building, set the primary reading task, one product-specific detail, actual color roles and type sizes for labels, numbers and Chinese/Latin text. When there is a real tradeoff, compare plausible arrangements using the same content, brand constraints, viewport and implementation cost. Select the one that makes the task easiest without dropping information. Deliver one choice unless the user requests alternatives. Multiple renders or a style vote are unnecessary.
 
-When the goal is to improve an existing design, use [the original as a visual baseline](references/visual-craft.md#use-the-original-as-a-visual-baseline) before building the representative screen. Use the [same-size comparison](references/quality-gate.md#visual-improvement-evidence) to decide whether the new composition is ready to expand.
+For redesigns use [the original as a baseline](references/visual-craft.md#use-the-original-as-a-visual-baseline) and [compare at the same size](references/quality-gate.md#visual-improvement-evidence). Check whether the graphic emphasis agrees with the decision. If the task is to recover revenue, ranking by shortfall and drawing bars by attainment can point to different stores.
 
-Do not leave placeholders unresolved or generate a separate specification for every minor edit. Prefer existing design tokens and components. New work should have a small coherent system, not an oversized catalog. Map recurring visual roles to actual tokens and component properties; a styled imitation is not proof that a named component library is used.
-
-For new screens or feedback that the result looks assembled from generic components, compose from content relationships before selecting components. Resolve content hierarchy and composition before choosing tokens and components; reuse those decisions here rather than running a second workflow. “Prefer existing components” means reuse implementation after selecting the appropriate structure, not let the available component catalog determine the page.
-
-Build identity through content, hierarchy, typography, assets, and purposeful detail. Do not default to a hero, KPI row, rounded-card grid, or glass effect on every mobile screen. These treatments remain valid when the task supports them. Brand consistency should coexist with platform-appropriate controls and navigation.
+Choose groupings from content relationships, then implement them with the project's components and tokens. Verify that each prominent treatment earns its weight. Keep project identity in typography, assets or meaningful structure. A visual resemblance does not prove use of a particular component library.
 
 ## Preserve decisions and learn from feedback
 
@@ -123,15 +106,13 @@ When the user supplies examples, corrects a result, or asks to improve the skill
 
 ## 4. Validate one screen before expanding
 
-For a new or substantially redesigned surface, identify one question the intended user should be able to answer from the first view, or one action they should be able to locate. Tie it to the core journey. For a decision, name the visible evidence that would support it. For example, a store manager who prioritizes follow-up by absolute sales shortfall should be able to identify the stores with the largest gap and see the gap or the actual and target amounts.
+Name the question or action the first viewport must support. Render a representative screen with realistic content. Locate the evidence or action without relying on the design explanation. Check whether a long name, missing value or narrower container changes the reading order. If so, correct the grouping or emphasis and inspect again.
 
-Render the representative screen with realistic content at the intended viewport. Answer the question or locate the action using the rendered view. If the evidence or action is hard to find, revise the hierarchy and inspect it again before expanding. For multi-screen work, add a structurally different screen when needed to test the system, such as a dense list alongside a form. Use the result to guide internal iteration and proceed when the layout supports the intended task.
+Before expanding, verify a structurally different screen when the first cannot exercise the shared system. Reuse validated components, tokens and shared state without forcing different tasks into one layout.
 
-Define acceptance criteria for the requested medium; use [mobile-html-layout.md](references/mobile-html-layout.md) for standalone mobile HTML, [pc-saas-workbench.md](references/pc-saas-workbench.md) for desktop workbenches and the applicable platform guide for native work. After the representative screen passes, reuse its tokens, components and shared state across the remaining screens. Preserve the project's architecture; give structurally different content an appropriate layout.
+## 5. Produce the requested artifact
 
-## 5. Produce an operable artifact
-
-For design/build requests, create a visible artifact and preview or render it. A description alone is insufficient. For interactive prototypes and implemented apps, make screens reachable through the real journey; a development state switcher may supplement navigation but cannot replace it. Enabled controls perform their advertised action. Local state is sufficient for a prototype; an empty handler or generic success toast is not. For design-only documents, specify navigation and relevant states without claiming runtime behavior; wire prototype connections when requested.
+For a design or build, create and inspect the visible artifact. On a static view, keep all required content accessible without imaginary drill-down. For an interactive implementation, make enabled controls work through the real journey, including back and cancel. A state switcher or success message alone does not exercise the operation. For design documents, wire prototype connections only when requested.
 
 - **Web:** use semantic controls, tokens, responsive layout, and reachable actions during scrolling and overlays. Apply the inline host contract or standalone HTML contract as appropriate. Avoid fake phone chrome unless requested.
 - **Native:** use the project's components, navigation, assets, and supported APIs. Build in the actual runtime when available; browser rendering cannot verify native behavior. Do not deliver isolated snippets in place of requested integrated code.
@@ -145,11 +126,11 @@ Keep utility icons familiar and coherent. Brand-bearing category or feature icon
 
 ## 6. Verify and deliver
 
-Read [quality-gate.md](references/quality-gate.md) and select checks for the actual artifact. Inspect the result at its intended size, compare the affected region with its reference, and exercise the requested journey. For data-driven layouts, use the relevant stress states in [layout-decisions.md](references/layout-decisions.md#动态内容与交付分层). For authored mobile HTML, check `node` and `playwright` availability and run `<skill-dir>/scripts/check-mobile.cjs` for measurements (optional navigation/dialog checks need matching selectors and heuristic findings need visual review); if unavailable, inspect via the host's available browser/DevTools capability and record that the script did not run.
+Use [quality-gate.md](references/quality-gate.md) for the requested medium. Inspect the actual render and relevant [stress states](references/layout-decisions.md#动态内容与交付分层). Exercise only requested interactions. For standalone HTML use the applicable `scripts/check-desktop.cjs` or `scripts/check-mobile.cjs` with Node and Playwright. If unavailable, use the host browser and distinguish manual checks from script results. Check visible content against its source independently of layout tests.
 
 Fix introduced major defects and repeat affected checks. If the same repair fails twice, revisit the layout or state model instead of accumulating overrides. Stop when the requested scope passes its applicable checks.
 
-Deliver the artifact, included scope, inspected source links/paths, concise evidence and material gaps. Distinguish exercised behavior, visual inspection and unverified capabilities. An editable frame, browser screenshot or successful build proves only its own surface. Use [implementation-handoff.md](references/implementation-handoff.md) for engineering-specific claims. When modifying this Skill, evaluate meaningful behavior using [evaluation-briefs.md](examples/evaluation-briefs.md); ordinary UI delivery does not require that benchmark.
+Deliver the artifact, concise verification and material gaps. Give references when they support a decision. Distinguish exercised behavior, visual inspection and unverified capabilities. When modifying this skill evaluate meaningful behavior with [evaluation-briefs.md](examples/evaluation-briefs.md). Ordinary delivery does not require that benchmark.
 
 ## Review findings
 

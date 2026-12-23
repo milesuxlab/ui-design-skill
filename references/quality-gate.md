@@ -12,14 +12,14 @@ For design-only documents, inspect the specified journey, component states, and 
 | Relevant async states | Distinguish loading, empty, and failure; exercise one applicable failure and recovery, preserving input |
 | Content and layout | Inspect initial viewport and all scrollable content; check narrow width, long Chinese/mixed text, missing images when relevant, and text growth |
 | Input and overlays | Focus fields and open/dismiss relevant sheets; required controls remain reachable; native keyboard claims require native evidence |
-| Consistency | Compare key screen captures and repeated components; check token and semantic action consistency |
+| Consistency | Compare key screen captures and repeated components. Verify consistent action semantics and inspect actual token usage, including chart and decorative styles |
 | Reference role and scope | Check structural borrowing against the assigned reference role. Project colors, type scales and page arrangements belong to project notes; a comparison benchmark does not silently become a reproduction target |
 | Actual-size readability | Inspect body data, units, legends and comparisons at the target CSS width without zoom. A no-overflow measurement is separate evidence and cannot establish readable text |
 | Mobile information hierarchy | Inspect the initial viewport at the target phone width: task, active scope and primary result/action are clear; required detail has a discoverable route; identity/filter chrome and density serve the task. Validate expansion/detail routes when interactive; inspect only when static |
 | Visual-plan review | Compare the final screen with the recorded color/type/layout decisions and product-specific source of identity; identify generic drift and fix the affected choices rather than changing the entire style |
 | Content-led composition | For substantial visual work, check that grouping and prominence follow the actual task; repeated layouts have a reason, reference lessons appear in the result, and decorative elements do not displace useful content. Preserve familiar patterns where they work |
 | Visual finish | Inspect at actual size; for substantial visual work, use grayscale/blur when useful to diagnose hierarchy. Verify first-view focus, domain credibility, imagery, icon coherence, and product-specific identity |
-| Composition before components | Verify functional and visual references cover their stated decisions, a clear first-view focus and primary action exist, and grouping follows content rather than a component catalog. For template-bias feedback, apply the composition checks in visual-reference-craft's style-calibration reference; record concrete remaining differences separately from functional results |
+| Composition before components | Verify functional and visual references cover their stated decisions, a clear first-view focus and primary action exist, and grouping follows content rather than a component catalog. For generic compositions use the [diagnostic examples](visual-craft.md#diagnose-template-bias-and-iterate) and record concrete differences separately from functional results |
 | Editable document health | Verify responsive layout, semantic variables/styles, reusable components, variants, layer names, and final exported frames in the selected editor |
 | Accessibility | Inspect names, focus order, touch regions, contrast, non-color status cues, and reduced motion where applicable |
 | Runtime | Run existing relevant build/type checks for code changes; verify assets and primary screens load |
@@ -33,6 +33,19 @@ For design-only documents, inspect the specified journey, component states, and 
 - For affected fields compare the requirement with the source, unit and permission scope. Distinguish demonstrated data from verified bindings. Put open business questions outside the shipped interface.
 - For desktop workbenches inspect the narrowest supported container and a representative target. Check navigation, long labels, scroll reach, sticky intersections and action menus. For linked analytics use the [dashboard checks](dashboard-design.md).
 - For local edits compare the same region before and after, including neighboring controls and shared behavior. Skip unrelated workflows. A static frame can show a planned state but cannot prove runtime behavior.
+
+## Desktop HTML checks
+
+Use the skill directory as the working directory or call the script by absolute path. It uses an existing Node and Playwright setup. With installed Chrome:
+
+```bash
+node scripts/check-desktop.cjs /path/to/report.html --channel chrome --out /path/to/evidence
+```
+
+- Defaults are 1440×900 and 1366×768. Match the actual brief with `--viewports 1440x900,1366x768,1920x1080`. Omit the channel for Playwright Chromium.
+- Long pages may scroll. Add `--single-screen` only when the whole document must fit the viewport. Inspect internal scroll regions and sticky overlays separately.
+- When a specific row count must fit in the first viewport, add e.g. `--rows 'tbody > tr' --expected-rows 8`. Select actual data rows. The report distinguishes matched nodes from fully visible boxes after clipping. It cannot detect every occlusion, duplicated value or missing identity. For long, paginated, canvas or virtualized tables, verify full coverage separately.
+- Read `report.json` and inspect each target PNG. Check text clipping, chart labels, focus of attention, legend meanings and missing data against the source. A loading state is not a completed data view. For async pages wait for the actual result with the browser before judging. For unavailable runtimes use host browser checks and report unverified items.
 
 ## Layout and interaction evidence
 
@@ -50,13 +63,13 @@ After a fix, repeat affected checks; broaden only when shared components or new 
 - **Inspected:** reviewed through screenshots, code, or computed styles; do not imply interactive validation.
 - **Unverified:** could not run or lacks an appropriate environment; state only material gaps and the precise reason.
 
-For a visual review based on screenshots, distinguish observed defects from behavior that needs verification. For a prototype, explicitly identify simulated external operations rather than calling them live integrations. Local state is sufficient when it demonstrates the intended task.
+For code findings include the affected file and line or component when it helps reproduce the issue. For screenshots point to a visible region and separate observed defects from behavior that needs verification. For a prototype, explicitly identify simulated external operations rather than calling them live integrations. Local state is sufficient when it demonstrates the intended task.
 
 ## Visual improvement evidence
 
 For an optimization, compare the original and final screen at the same CSS viewport width, including both the first viewport and the affected detailed region. Record the visible problem addressed, the observed change, and any tradeoff (e.g. less scrolling versus hidden detail). Inspect readable type, alignment, grouping, and visual weight independently of DOM overflow checks. The result should preserve the agreed identity and improve the named problem; changing colors, adding icons, or merging cards alone does not establish improvement.
 
-When the brief asks for a visually stronger redesign, place the original and candidate side by side with comparable content, state, and scale. Judge the named visual gain and check the original's relevant strengths in composition, spacing rhythm, and visual consistency. Compare how the whole page reads as well as how the changed section looks. Verify the mobile task separately. If the candidate improves task access but regresses an important visual strength, revise the underlying composition before presenting it as an upgrade. If the original still wins on the stated criteria, keep it as the visual baseline and report the tradeoff.
+When the brief asks for a visually stronger redesign, place the original and candidate side by side with comparable content, state, and scale. Judge the named visual gain and check the original's relevant strengths in composition, spacing rhythm, and visual consistency. Compare how the whole page reads as well as how the changed section looks. Verify the task on each requested device. If the candidate improves task access but regresses an important visual strength, revise the underlying composition before presenting it as an upgrade. If the original still wins on the stated criteria, keep it as the visual baseline and report the tradeoff.
 
 Report functional verification separately from visual assessment. State when the change is a design judgment awaiting user evaluation rather than declaring it aesthetically superior. When a major visual problem remains, fix that region and repeat affected checks; a passing interaction test does not close it.
 

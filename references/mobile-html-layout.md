@@ -75,7 +75,7 @@ node <skill-dir>/scripts/check-mobile.cjs /path/to/page.html --out /path/to/evid
 ```
 
 - `--bottom-nav` and `--last-content` are a pair: inspect bottom alignment (`position: fixed` or bottom-aligned `position: sticky`) and at least 16px clearance for the last meaningful content at maximum scroll. Select the actual last record/control, not trailing whitespace. The script does not infer the business-critical element.
-- `--dialog-trigger` and `--dialog` are a pair: click the real trigger, inspect viewport fit, scroll to enabled controls and check whether their centers are reachable, then exercise Escape and focus return. Open/scrolled screenshots are evidence; this does not validate saving or every keyboard path.
+- `--dialog-trigger` and `--dialog` are a pair: select one trigger, click it, then wait for exactly one visible dialog. Allow delayed mounting and ignore hidden templates. Inspect viewport fit, scroll to enabled controls and check whether their centers are reachable, then exercise Escape and focus return. Open/scrolled screenshots are evidence; this does not validate saving or every keyboard path.
 - Without those options, the corresponding checks remain `not-requested`. Supplying a missing or ambiguous selector is a failed check, not a pass.
 - Exit 1 means measured overflow, a runtime error or a failed requested check; exit 2 means execution/configuration failure. Exit 0 covers only the requested mechanical checks. Small text, touch-target and clipping candidates still require review.
 

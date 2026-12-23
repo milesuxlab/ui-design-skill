@@ -68,13 +68,18 @@ async function inspectBottom(page, options) {
 
 async function inspectDialog(page, options, evidencePrefix) {
   if (!options.dialog) return { status: 'not-requested' };
-  const trigger = page.locator(options.dialogTrigger), dialog = page.locator(options.dialog);
-  if (await trigger.count() !== 1 || await dialog.count() !== 1) return { status: 'fail', reason: '弹窗与触发器必须各匹配一个元素' };
-  await trigger.scrollIntoViewIfNeeded();
+  const trigger = page.locator(options.dialogTrigger);
+  const triggerMatches = await trigger.count();
+  if (triggerMatches !== 1) return { status: 'fail', reason: '弹窗触发器必须匹配一个元素', triggerMatches };
   if (!await trigger.isVisible() || !await trigger.isEnabled()) return { status: 'fail', reason: '弹窗触发器不可操作' };
   await trigger.click({ timeout: 5000 });
-  try { await dialog.waitFor({ state: 'visible', timeout: 3000 }); }
-  catch { return { status: 'fail', reason: '点击触发器后弹窗未显示' }; }
+  // 弹窗可能在点击后才挂载，也可能与隐藏的弹窗模板共用选择器。
+  const dialog = page.locator(options.dialog).filter({ visible: true });
+  try { await dialog.first().waitFor({ state: 'visible', timeout: 3000 }); }
+  catch (error) { if (error.name !== 'TimeoutError') throw error; }
+  const visibleMatches = await dialog.count();
+  if (visibleMatches === 0) return { status: 'fail', reason: '点击触发器后弹窗未显示', visibleMatches };
+  if (visibleMatches > 1) return { status: 'fail', reason: '点击触发器后匹配到多个可见弹窗', visibleMatches };
   const bounds = await dialog.evaluate(e => {
     const r = e.getBoundingClientRect();
     return { left: r.left, top: r.top, right: r.right, bottom: r.bottom, fits: r.left >= -1 && r.top >= -1 && r.right <= innerWidth + 1 && r.bottom <= innerHeight + 1 };
@@ -96,9 +101,9 @@ async function inspectDialog(page, options, evidencePrefix) {
   }
   if (evidencePrefix) await page.screenshot({ path: `${evidencePrefix}-dialog-scrolled.png` });
   await page.keyboard.press('Escape');
-  try { await dialog.waitFor({ state: 'hidden', timeout: 1500 }); } catch { /* 在结果中报告，保留现场截图。 */ }
-  const escapeClosed = !await dialog.isVisible();
-  const focusReturned = escapeClosed && await trigger.evaluate(e => document.activeElement === e);
+  try { await dialog.first().waitFor({ state: 'hidden', timeout: 1500 }); } catch (error) { if (error.name !== 'TimeoutError') throw error; }
+  const escapeClosed = await dialog.count() === 0;
+  const focusReturned = escapeClosed && await trigger.evaluateAll(matches => matches.length === 1 && document.activeElement === matches[0]);
   return { status: bounds.fits && !unreachable.length && escapeClosed && focusReturned ? 'pass' : 'fail', bounds, unreachable, escapeClosed, focusReturned };
 }
 
@@ -159,7 +164,7 @@ async function main() {
     console.log('用法: node scripts/check-mobile.cjs <file.html|http(s) URL> [--out 目录] [--widths 320,375,390] [--height 812] [--channel chrome] [--bottom-nav 选择器 --last-content 选择器] [--dialog-trigger 选择器 --dialog 选择器]');
     return;
   }
-  const { chromium } = require('playwright');
+  const { chromium } = require('./playwright-runtime.cjs');
   const report = await run(options, chromium);
   console.log(JSON.stringify(report.configurations.map(c => ({ width: c.width, scale: c.textScale, overflow: c.horizontalOverflow, bottomNavigation: c.bottomNavigation.status, dialog: c.dialog.status, smallText: c.smallText.length, smallTargets: c.smallTargets.length, runtimeErrors: c.errors.length })), null, 2));
   if (report.status === 'fail') process.exitCode = 1;

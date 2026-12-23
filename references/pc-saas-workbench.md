@@ -17,7 +17,7 @@ Read this reference when designing, redesigning, or reviewing desktop PC SaaS ad
 
 ## 3. High-Contrast Brand Color & Token Hygiene
 
-- **Avoid low-readability dark-bg + neon-text combinations**: for high-luminance brand accents (e.g., neon green, bright yellow), default to **bright brand fill + dark ink bold text** (`亮底黑字`) on active nav items, primary buttons, selected tabs, and highlight pills.
+- **Validate the actual foreground and background pair.** Compare brand accents on the intended surface in normal, selected and alert states. A bright fill with dark text may help a primary action, but repeated high-intensity fills can draw attention away from the data. Use a quieter treatment where appropriate and verify the result.
 - **Semantic Chinese naming for team libraries**: when creating a new library for a Chinese team without an existing naming convention, group them by semantic Chinese paths (e.g., `品牌色/品牌主绿`, `中性色/主文字`, `状态色/警示橙底`, `标题/页面主标题`, `数据/KPI大数字`) while keeping the original English token name and hex in the `description` field for developer handoff.
 - **Bind variables and styles, never raw duplicates**: set explicit variable `scopes` (`TEXT_FILL`, `FRAME_FILL`, `STROKE_COLOR`) so property pickers stay clean. Preserve existing names and bindings unless library changes are in scope.
 

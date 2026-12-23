@@ -69,6 +69,16 @@ git clone https://github.com/benzhouwufannao/ui-design-skill.git ~/.codex/skills
 直接修改现有项目，并验证受影响的页面和交互。
 ```
 
+### 用截图重设计桌面看板
+
+```text
+使用 $ui-design-skill，按附件重设计区域经营看板，先交付静态单文件 HTML。
+店长要判断哪家门店的销售缺口最大。保留门店、指标和统计范围，不加筛选或新页面。
+主视口 1440×900，兼顾 1366×768。明细可向下滚动。读不清的数字请说明。
+```
+
+单页可滚动。若投屏必须一屏看完，请明确目标分辨率和必须同屏显示的内容。已有交互要求不会因为改用 HTML 而自动取消。
+
 ### 将 PC 报表适配手机
 
 ```text
@@ -94,9 +104,9 @@ git clone https://github.com/benzhouwufannao/ui-design-skill.git ~/.codex/skills
 
 1. 检查现有页面、内容和项目约定，确定核心任务及交付形式。
 2. 为参考分配角色，仅研究尚未解决的设计问题。
-3. 将构图、文字层级、组件和状态决策记录到项目规范。
+3. 有实质取舍时，用相同内容和尺寸比较布局与品牌表达，默认交付一份选定稿。
 4. 检验代表性页面，再扩展其余页面。
-5. 渲染成品、操作流程并修正问题，明确实际验证与剩余限制。
+5. 对照数据和渲染效果修正问题。交互任务还要实际操作，说明验证范围。
 
 组件、布局与交互可行性以当前项目指定的实现目标为准。
 
@@ -111,7 +121,17 @@ git clone https://github.com/benzhouwufannao/ui-design-skill.git ~/.codex/skills
 
 ## 检查 HTML 成品
 
-提供可选的 Playwright 检查脚本。请在有 Playwright 的环境运行；如需安装，可在独立工具目录安装 `playwright` 并安装其 Chromium，或使用现有浏览器配置。脚本不会自行安装依赖。
+以下命令在 Skill 目录内运行，输入也可以是页面 URL。使用 Node.js 和已有的 Playwright，浏览器可选配套 Chromium 或本机 Chrome。脚本先按 Node 标准路径（包括 `NODE_PATH`）查找依赖，再尝试 Codex Desktop 的本机运行时，不会自动安装。需要弹窗检测时请使用支持 `locator.filter({ visible: true })` 的版本。
+
+### 桌面
+
+```bash
+node scripts/check-desktop.cjs /path/to/report.html --out /path/to/desktop-check --channel chrome
+```
+
+默认检查 1440×900、1366×768，输出各自的首屏 PNG 和 `report.json`。按需传入 `--viewports 1440x900,1366x768,1920x1080`。页面横向溢出会报错，正常纵向滚动允许。仅在明确要求一屏放下时追加 `--single-screen`。例如首屏应完整显示八条明细，可追加 `--rows 'tbody > tr' --expected-rows 8`。另行核对遮挡、名称和数值，行数相同不能排除重复或漏项。详见[桌面检查](references/quality-gate.md#desktop-html-checks)。
+
+### 手机
 
 ```bash
 node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output
@@ -120,7 +140,7 @@ node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output
 
 默认检查 320 / 375 / 390px，在最窄尺寸额外检查 130% 文字，输出顶部、整页、底部截图和 JSON。可用 `--height` 指定测试高度。
 
-有底部导航或弹窗时，可显式指定结构，选择器各匹配一个元素：
+有底部导航或弹窗时，可显式指定结构。触发器须唯一，点击后应出现一个可见弹窗，允许按需挂载和隐藏模板。
 
 ```bash
 node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output \
@@ -128,11 +148,11 @@ node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output \
   --dialog-trigger '#open-details' --dialog '#details-dialog' --channel chrome
 ```
 
-脚本会检查末项与底部导航（兼容 `position: fixed` 与贴底 `position: sticky`）的间距，以及弹窗边界、控件可到达性、Escape 关闭与焦点返回；`smallTargets` 会通过 `inlineLink` 区分正文行内链接与过小交互控件。未请求的检查标为 `not-requested`，不计作通过。发现溢出、运行错误或请求的检查失败时退出码为 1；执行失败为 2。若环境未安装 `node` 或 Playwright，将自动降级为宿主浏览器 / DevTools 检查并在交付说明中标注脚本未运行。小字、触控区域和截断候选仍需要结合上下文判断；脚本不验证审美、业务正确性或完整交互。详细参数见[手机 HTML 检查](references/mobile-html-layout.md#automated-checks)。
+脚本会检查末项与底部导航（兼容 `position: fixed` 与贴底 `position: sticky`）的间距，以及弹窗边界、控件可到达性、Escape 关闭与焦点返回；`smallTargets` 会通过 `inlineLink` 区分正文行内链接与过小交互控件。未请求的检查标为 `not-requested`，不计作通过。发现溢出、运行错误或请求的检查失败时退出码为 1；执行失败为 2。缺少依赖时，可改用宿主浏览器或 DevTools 检查，并说明脚本未运行。小字、触控区域和截断候选仍需要结合上下文判断；脚本不验证审美、业务正确性或完整交互。详细参数见[手机 HTML 检查](references/mobile-html-layout.md#automated-checks)。
 
-检查工具自身的回归测试：`node --test scripts/tests/check-mobile.test.cjs`，需要已有 Playwright 与 Chrome；它验证已知错误能否被发现，不是设计效果评估。
+检查工具自身的回归测试：`node --test scripts/tests/check-mobile.test.cjs scripts/tests/check-desktop.test.cjs`，需要已有 Playwright 与 Chrome；它验证已知错误能否被发现，不是设计效果评估。
 
-[三类可复现验证题](examples/evaluation-briefs.md)用于检查消费类页面、表单恢复和数据比较。目前提供的是评估方法，尚未发布跨 Skill 效果结论。
+[可复现验证题](examples/evaluation-briefs.md)涵盖移动流程、桌面工作台、口径核对、静态看板和原稿信息完整性。按本次修改选择对应题目。
 
 ## 给出有效反馈
 
@@ -146,6 +166,7 @@ node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output \
 - [视觉决策](references/visual-craft.md) · [参考研究](references/reference-research.md)
 - [布局选择与动态内容](references/layout-decisions.md)：按阅读任务选结构，按需查询设计知识，检查长文字和数据变化
 - [PC SaaS 与后台工作台规范](references/pc-saas-workbench.md) · [设计稿交付（Figma / Penpot）](references/design-editor-delivery.md) · [原生平台规范（iOS / Android）](references/native-platforms.md)
+- [桌面看板](references/dashboard-design.md) · [桌面 HTML 检查](references/quality-gate.md#desktop-html-checks)
 - [手机 HTML 检查](references/mobile-html-layout.md) · [移动报表](references/mobile-reports.md)
 - [交互与状态](references/interaction-model.md) · [工程交接](references/implementation-handoff.md)
 - [质量验收](references/quality-gate.md) · [案例学习边界](references/case-learning.md)

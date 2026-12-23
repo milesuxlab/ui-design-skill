@@ -63,8 +63,12 @@ Run the relevant build/type checks and exercise the implemented journey where th
 
 ## Reference decisions behind this skill
 
-Reviewed 2026-10-08; these sources inform the workflow, not required dependencies or a popularity ranking. Verify upstream guidance again when using version-sensitive APIs. The rules above are adapted to this skill's multi-platform scope, not copied API recipes.
+These sources inform the workflow. They are optional and do not set the project’s design system. Verify upstream guidance again when using version-sensitive APIs. The rules above are adapted to this skill's multi-platform scope, not copied API recipes.
 
+- [Anthropic Frontend Design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md): derive a distinctive visual detail from the subject. Keep it outside the primary data comparison when it would distort the reading.
+- [Impeccable](https://github.com/pbakaus/impeccable): distinguish reading, operating and presenting. Review the actual surface before polishing.
+- [Taste Skill](https://github.com/Leonxlnx/taste-skill): test the selected composition in a real browser at relevant sizes. Keep landing-page layouts out of workbenches unless the task warrants them.
+- [Web Design Guidelines](https://www.skills.sh/vercel-labs/agent-skills/web-design-guidelines): attach code findings to reproducible locations. Screenshot reviews cannot establish implementation details.
 - [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill): keep product-specific design decisions explicit and reusable; do not impose a style catalog or web landing-page structure on mobile tasks.
 - [UIZZE UI Design](https://github.com/uizze/uizze/blob/main/skills/ui-design/SKILL.md): select guidance by task and preserve the existing product context. Paid reference retrieval remains optional; UI Notes remains this skill's preferred applicable public source.
 - [SwiftUI Expert](https://github.com/AvdLee/SwiftUI-Agent-Skill/blob/main/skills/swiftui-expert-skill/SKILL.md): clarify state ownership and version availability without imposing a universal architecture. Detailed Swift APIs belong in current platform guidance.

@@ -1,6 +1,6 @@
-# Reference-First Mobile Design
+# Choosing UI References by Task and Device
 
-Read this reference for new mobile products, redesigns, unfamiliar flows, or whenever the user asks to study real apps before designing.
+Use when supplied evidence leaves a design question open or the user requests research. Match the device and task before borrowing a visual treatment.
 
 ## Research question first
 
@@ -15,7 +15,15 @@ Avoid broad searches such as `beautiful app UI`; they produce decorative similar
 
 ## Sources
 
-Start with the user’s supplied references and the project’s established design system. For additional evidence, inspect relevant Eagle assets when available using the procedure below. Use UI Notes as the first external mobile reference source for unresolved decisions. External research supplements applicable local evidence.
+Start with the user’s supplied references and the project’s established design system. For additional evidence, inspect relevant Eagle assets when available using the procedure below. Stop when the decision is supported.
+
+### Desktop workbenches and reports
+
+Prefer comparable product screens, real reporting examples and component documentation for the target stack. Match usable width after navigation, role, row count, task and state. Compare long names, units, column alignment and overflow. A marketing page may inform brand details but provides little evidence for a dense queue. Mobile samples can inform content priority, not desktop geometry. When adapting across devices, keep the same quantities and definitions while changing layout.
+
+### Mobile apps and mobile web
+
+Use UI Notes as the first external mobile reference source for unresolved decisions.
 
 1. UI Notes public App and screenshot pages, especially for Chinese-market language, content density, operations, membership, commerce, tools, and domestic product conventions.
 2. Official App Store and Google Play listings when current version or platform context is needed.
@@ -26,7 +34,7 @@ Use authenticated or paid catalogues only when they are already available. Do no
 
 ### UI Notes access rule
 
-Use `https://uinotes.com/` as the first external discovery source after relevant supplied/project/Eagle references. Its public site currently provides separate App and screenshot libraries, search, company filters, and industry filters. Start with the closest industry and user task, then inspect the relevant App pages and publicly visible screenshots. Free access is enough for ordinary reference sampling; do not recommend or initiate a membership purchase as part of a design task.
+For mobile, use `https://uinotes.com/` as the first external discovery source after relevant supplied/project/Eagle references. Its public site currently provides separate App and screenshot libraries, search, company filters, and industry filters. Start with the closest industry and user task, then inspect the relevant App pages and publicly visible screenshots. Free access is enough for ordinary reference sampling; do not recommend or initiate a membership purchase as part of a design task.
 
 Prioritize relevant UI Notes examples without imposing a source quota. Follow SKILL.md §2 and stop when the design question has sufficient inspected evidence. A direct reference supplied by the user takes precedence, and official platform documentation remains authoritative for current system behavior and APIs.
 
@@ -49,7 +57,7 @@ For each reference, capture:
 - important states or trust signals;
 - one useful lesson and one limitation.
 
-For Banner, tile-area, campaign, and other image-led modules, search both the closest product category and the matching UI Notes function/component collection. Compare several examples before classifying the prevailing medium as photography, product rendering, illustration, or mixed media. Record exceptions by positioning: a mass-market promotion, premium editorial shop, food marketplace, and utility service may use different visual evidence even within the same broad industry.
+For Banner, tile-area, campaign, and other image-led modules, compare the closest product category with examples of the same module on the target device. For mobile this may include the matching UI Notes collection. Compare several examples before classifying the prevailing medium as photography, product rendering, illustration, or mixed media. Record exceptions by positioning: a mass-market promotion, premium editorial shop, food marketplace, and utility service may use different visual evidence even within the same broad industry.
 
 Discard references that lack enough context, are visually outdated for the target platform, or answer a different user task.
 
