@@ -31,21 +31,39 @@ Completion: the initial viewport has a clear task and priority; required detail 
 
 ## Use the original as a visual baseline
 
-For an existing design the user wants to improve, inspect the original at the target device or content-container width before constructing the new screen. Identify what makes it work visually and where it falls short. Tag specific relationships that need to carry through, such as how background color supports surfaces, the spacing rhythm between sections, or how two card treatments make a comparison recognizable. State the named visual problem the redesign should improve and how it will be visible.
+Identify a visual strength in terms of the relationship that creates it. “The original feels open” could mean the image extends beyond the text measure, or a long unbroken axis ties several panels together. Preserve that relationship while fixing the actual problem. If a change to alignment or scale would solve it, avoid replacing the entire composition. For a fresh direction retain the useful reading experience without carrying over unnecessary styling.
 
-When there is a genuine tradeoff, consider a baseline-led revision and a different arrangement of the same content. Sketch the disputed region only if needed. Compare their focal point, section rhythm, and how they support the primary task. Render the strongest representative screen first. If the comparison reveals a compositional regression, revise the grouping or select the stronger arrangement before expanding. Use the explicitly requested direction when the user has chosen one.
+## Shape the composition before polishing
 
-For example, a boutique report may already have a distinctive cool-to-warm canvas and a coherent icon family. If the performance area looks like several unrelated modules, simplify its internal hierarchy while keeping the visual relationship between the canvas, surfaces, and customer cohorts. A compact table makes comparison faster only when that gain warrants the change in visual density and rhythm.
+Work from the whole surface down to the details. Treat these as ways to solve visible problems, not requirements to add more elements.
+
+| What looks wrong | Change to try | Inspect in the render |
+|---|---|---|
+| Several unrelated blocks compete equally | Let the most characteristic content establish the main span or mass. Group secondary material along one shared edge. | The eye lands on the intended subject, then finds a clear continuation. No isolated strip of dead space. |
+| Everything appears boxed in | Remove one layer of containment. Hold related elements together with shared alignment and tighter internal gaps. Keep a boundary where it signifies selection, independence or behavior. | The groups still read correctly with quieter dividers. |
+| An oversized hero dominates a tool | Move identity into the working surface through proportion, type or a recurring detail. Give the core content more room. | People can see the active object and its context without looking past a decorative masthead. |
+| Images seem pasted into slots | Compose the subject, text and empty space as one scene. Align a meaningful image edge to the type. Reconsider focal point and crop at each ratio. | Check gazes, movement, cut joints, tangencies and competing highlights near text. Keep faces, product features and required marks intact. |
+| A technically aligned page still feels uneven | Balance visible ink, not only bounding boxes. Align adjacent text by baseline, compensate for icon padding and compare the apparent weights of lines, glyphs and marks. | Real short and long labels, units, Chinese punctuation and Latin numerals feel deliberately spaced. |
+| A long page feels mechanical | Vary the pace where the reader changes task. Use surrounding space to mark a transition, let a meaningful graphic span the grid or give the next section a visible lead-in. | Scrolling tells a coherent story. Repeated records remain easy to compare. |
+
+Look for the smallest visual device that belongs to this product, then develop it consistently where useful. A distinct expression can be quiet or expressive. Test a bolder change in scale, crop or contrast if the work feels anonymous. A new accent color alone rarely fixes weak structure. Respect an established design system and do not add illustration by default.
 
 ## Give the product one deliberate visual voice
 
 Translate the audience, use scene, brand, and content into choices rather than an aesthetic adjective. Establish a palette strategy, typographic hierarchy, and one memorable element; let the rest support operation. Identity can come from restrained typography, a characteristic navigation surface, imagery, or a meaningful layout detail. It need not mean a large hero, a dark theme, luxury styling, or a new font download.
 
-Separate approved brand rules from colors that happen to occur in a screenshot. Trace a proposed signature to the product, its materials or the way people use it. Translate that evidence into a restrained choice of structure, type, edges or image treatment. For example a craft detail could shape the edge of a summary area while the plot stays clean. Keep it only if it works with real content at the narrow size. Do not invent an official mark or assume that luxury requires a particular palette.
+Separate approved brand rules from colors that happen to occur in a screenshot. Trace a proposed signature to the product, its materials or the way people use it. Translate that evidence into a restrained choice of structure, type, edges or image treatment. Keep it only if it works with real content at the narrow size. Do not invent an official mark or assume that luxury requires a particular palette.
 
 Temporarily ignore the logo. Which remaining choice makes this product recognizable? Then ignore the decoration. Is the main value or action still unmistakable? For a dense operational tool, consistency with adjacent screens may be the strongest identity. Keep brand accents distinct from success, warning, selection and series colors. Test negative and neutral values on the most prominent surface.
 
 Name the actual available typefaces and fallbacks. Decide Chinese, Latin, and numeric roles together; small data labels need readability more than personality. Choose size and weight steps, and aligned tabular numerals where values are compared. Brand-bearing display text may use a different family when the product earns it.
+
+Calibrate the visual language on a representative slice before repeating it:
+
+- **Type.** Set a real title, ordinary line, caption and value together. Compare the silhouettes of Chinese forms, Latin capitals and numerals. Adjust line breaks by meaning and verify the loaded face. Do not use tracking to compensate for hierarchy that should come from scale or spacing.
+- **Color.** Judge the area of each color in the composition. A swatch that works for a small mark can overpower the rest as a full surface. Compare a neutral pass when unsure. Check both visual contrast and the meaning of accents in adjacent sections.
+- **Space.** Use the same edge for elements that belong together. Vary the interval when meaning changes. Protect an intentional quiet area, but reclaim a hole that separates a label from its subject. Check the first and last item, not just the middle of a repeating list.
+- **Finish.** Inspect corners, joins, stroke weights, shadow direction and texture at final size. Remove one effect temporarily. If it contributes neither depth, grouping nor character, omit it. If the product earns a richer treatment, carry its material logic through the details.
 
 Before building, review the compact plan from SKILL.md against these common defaults:
 
@@ -100,7 +118,7 @@ For requested visual alternatives, vary meaningful choices such as content densi
 
 ## Applying the design contract
 
-Use the inline template in [SKILL.md §3](../SKILL.md#3-make-concrete-visual-decisions) as the canonical field list. Record actual values and brief reasons in the project artifact or notes, not unresolved placeholders. For an established system, reference existing tokens and record only changed decisions. This is an internal working record, not a user approval gate. The examples above help resolve the choices.
+Use the relevant prompts in [SKILL.md §3](../SKILL.md#3-make-concrete-visual-decisions). Record actual values and brief reasons in the project artifact or notes, not unresolved placeholders. For an established system, reference existing tokens and record only changed decisions. This is an internal working record, not a user approval gate. The examples above help resolve the choices.
 
 ## Color token discipline
 

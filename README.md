@@ -1,6 +1,6 @@
 # UI Design Skill
 
-**让 AI 按产品任务设计移动 App 与 PC SaaS 后台界面，而不只是拼组件、套模板。**
+**从产品内容出发设计 App、工作台和看板，重点打磨构图、品牌辨识度与实际显示效果。**
 
 A product UI design skill for Antigravity, Codex, Claude Code, Cursor, and compatible agents covering **mobile apps, mobile web, and PC SaaS/admin workbenches**: turn briefs, screenshots, and existing products into editable designs or working prototypes, with reference-aware decisions and actual-size checks.
 
@@ -39,13 +39,19 @@ git clone https://github.com/milesuxlab/ui-design-skill.git ~/.codex/skills/ui-d
 完成后实际打开页面，检查布局和操作流程。
 ```
 
+## 如何判断视觉升级
+
+先看整页能否形成明确印象，再看实际尺寸下的字体、图像、间距与细节。改版时把新旧稿放在相同内容和尺度下，逐项检查原稿哪些视觉优势被保留、哪里有可见改善、哪里可能退步。信息完整、操作可用和自动检查通过是交付基础，无法直接证明哪一稿更好看。
+
+遇到取舍时先试最影响观感的部分，默认只交付选定稿。可以在[视觉选稿方法](references/design-decision.md)看具体判断，在[视觉验收](references/quality-gate.md#visual-improvement-evidence)看如何复核。
+
 ## 它改变什么
 
 | 常见问题 | 本 Skill 的处理方法 |
 |---|---|
 | 所有产品都像同一套模板 | 先明确用户任务、品牌与内容关系，再选择布局和组件 |
 | 有参考就照着复制 | 区分业务来源、复刻目标、局部借鉴和质量对照 |
-| PC 页面变成无限卡片堆叠 | 保留指标比较关系，按任务选择表格、列表、图表和展开明细 |
+| PC 页面变成无限卡片堆叠 | 先看要发现规律还是逐项核对，决定图形、明细与留白各自的空间 |
 | 代码通过但手机上难读 | 在目标尺寸检查文字、触控、换行、滚动和实际画面 |
 | 原型按钮没有真实行为 | 明确跨页状态、筛选、保存和恢复；区分模拟与真实集成 |
 | 原型能展示却无法落地 | 对照目标技术栈与组件能力，说明依赖和未验证项 |

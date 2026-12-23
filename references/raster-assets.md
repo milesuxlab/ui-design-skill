@@ -1,6 +1,6 @@
-# GPT Raster Assets for Mobile UI
+# Raster Assets for Product UI
 
-Read when a mobile page needs campaign key art, hero imagery, or brand illustration. For empty states and feature icons, read only when the user explicitly requests bitmap artwork or the design contract already records a concrete need for branded imagery. Generate assets as part of the page workflow when useful; do not ask for a second confirmation of already authorized design work.
+Read when the composition needs campaign key art, hero imagery, or brand illustration. For empty states and feature icons, read only when the user explicitly requests bitmap artwork or the design contract already records a concrete need for branded imagery. Generate assets as part of the page workflow when useful; do not ask for a second confirmation of already authorized design work.
 
 ## Decide what needs generation
 
@@ -8,7 +8,7 @@ Use original raster artwork when it gives the product a meaningful visual identi
 
 For generated visual assets, deliver PNG or WebP as appropriate. Do not replace requested artwork with SVG, CSS illustrations, or rasterized vector placeholders. Bitmap format alone does not determine style. Preserve an explicitly requested style.
 
-For a main visual, Banner, tile section, campaign card, or other prominent merchandising image, do not choose illustration or photorealism by habit. First inspect relevant UI Notes examples by product category and component—especially its Banner, tile-area, home, mall, campaign, card, and header-image collections when applicable. Then decide:
+For a main visual, Banner, tile section, campaign card, or other prominent merchandising image, do not choose illustration or photorealism by habit. Start with project imagery and the intended crop. For unresolved choices use [matched references](reference-research.md) for that surface. Check subject and negative space together with real type at the final ratio before committing to an asset. Then decide:
 
 - use photography or a realistic product render when material, fit, food quality, destination, person, or the physical product itself must be trusted or compared;
 - use illustration when the message is conceptual, seasonal, service-led, playful, or would gain more identity than truth from a photograph;

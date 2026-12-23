@@ -1,4 +1,4 @@
 interface:
   display_name: "UI Design Skill"
-  short_description: "设计和优化手机 App、SaaS 工作台与数据看板，核对内容和实际渲染"
-  default_prompt: "使用 $ui-design-skill 按目标平台和现有品牌设计界面，保留业务口径，按指定形式交付并验证。静态稿核对信息与版式，交互原型实测关键操作。"
+  short_description: "优化 App、SaaS 和看板的构图、品牌视觉与细节，实看渲染后择优交付"
+  default_prompt: "使用 $ui-design-skill 以视觉品质为重点设计界面，保留业务内容和原有优势，实际渲染并打磨构图、品牌表达与细节，按指定形式交付选定稿。"

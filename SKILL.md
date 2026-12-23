@@ -1,11 +1,13 @@
 ---
 name: ui-design-skill
-description: 设计和优化手机 App、移动 Web、PC SaaS 后台与 Dashboard（iOS、Android、工作台、数据看板）。用于截图重设计、跨端报表适配、静态 HTML、交互原型、可编辑 Figma 稿及项目实现。按目标设备检查品牌表现、信息完整性和任务可用性。纯评审优先走评审流程，营销海报与纯指标文档另选。
+description: 设计和优化手机 App、移动 Web、PC SaaS 后台与 Dashboard（iOS、Android、工作台、数据看板）。用于截图重设计、跨端报表适配、静态 HTML、交互原型、可编辑 Figma 稿及项目实现。重点优化构图、品牌视觉、图表表达、字体与细节，按目标设备实看成稿。纯评审优先走评审流程，营销海报与纯指标文档另选。
 ---
 
 # UI App & PC SaaS Design
 
-Design from the decision or action the screen must support. Keep the brief, evidence, brand and output surface together. Read only guidance that affects the requested work.
+Treat visual quality as a primary outcome of design work. Keep scope, factual fidelity and usability intact. Among viable compositions, favor the one with the strongest art direction, hierarchy and finish in the actual render. Fitting more content or passing automated tests cannot establish that choice.
+
+For new screens and redesigns, follow [visual direction](references/design-decision.md) before building and [inspect the composition](references/quality-gate.md#visual-improvement-evidence) before delivery, even for static HTML. Apply this to the affected region only for a small edit.
 
 ## Hard Rules
 
@@ -24,7 +26,7 @@ Select the task and medium independently. A screenshot supplies evidence. It doe
 |---|---|
 | New app or substantial redesign | Core journey → resolve open design decisions → render and validate a representative screen in §4 → apply the validated system to the remaining screens |
 | New or redesigned PC SaaS / admin workbench | Read [pc-saas-workbench.md](references/pc-saas-workbench.md) → inspect existing navigation IA (primary/secondary rails, topbar, role scope) and local tokens → resolve menu placement rationale, filter/table/KPI density, and action hierarchy → validate one representative desktop screen (e.g., 1440×900) in §4 before expanding |
-| Desktop analytics, Dashboard or KPI report | Use [dashboard-design.md](references/dashboard-design.md) to reconcile scope and measures before layout, choose the decision metric, and verify the result. Include filters or drill-down only when in scope. |
+| Desktop analytics, Dashboard or KPI report | Use [dashboard-design.md](references/dashboard-design.md) to preserve both the information and what can be seen at a glance. Choose how to show the relationships before arranging containers. Include filters or drill-down only when in scope. |
 | Local revision or polish | Find the affected element and shared dependencies → make the smallest coherent change in the existing artifact → compare the affected region at the same viewport and verify affected behavior. Preserve accepted content, visual identity, business relationships, and interactions outside the change. Start here even when design documentation is absent. |
 | New mobile report or desktop-to-mobile report adaptation | Read [mobile-reports.md](references/mobile-reports.md) → identify visible metrics, calculation grain, and comparison relationships → choose the first-view decision and any drill-down → validate the representative screen in §4 and verify the displayed data independently |
 | Screenshot / reference | For replication preserve specified geometry and content. For redesign inventory required content first, identify what can change and compare the result at matched scale. |
@@ -79,24 +81,19 @@ For a constrained editor or third-party BI reporting platform (e.g., PowerBI/Tab
 
 ## 3. Make concrete visual decisions
 
-For new work or a substantial redesign, use [design-decision.md](references/design-decision.md) to select a composition, then apply [visual-craft.md](references/visual-craft.md). Use these prompts internally as relevant. Keep durable decisions in existing project notes or tokens. For small edits consider only what changes.
+Apply [visual craft](references/visual-craft.md) to the selected direction. For redesigns use [the original as a baseline](references/visual-craft.md#use-the-original-as-a-visual-baseline). Preserve its strongest visual relationships unless the user wants them changed. When uncertain, test the disputed composition or detail with real content before committing. Deliver one selected result unless alternatives were requested.
+
+Use the relevant prompts below internally. Let the composition drive the components. Retain project-specific choices in existing project notes, styles or tokens when useful.
 
 ```text
-Product / primary journey / platform / delivery format:
-Reference roles / permitted structural borrowing:
-First-view priority / distinctive product detail:
-Semantic colors / text roles / spacing / component geometry:
-Navigation / content structure / list-vs-card rationale:
-Image and icon system / source / crop / display size:
-Shared components and variants / relevant state ownership:
-Applicable acceptance criteria / simulation and integration boundaries:
+Audience, task, device and medium
+Source roles, brand evidence and visual strengths to protect
+What the eye sees first, follows next and returns to
+Dominant element, scale contrast, rhythm and use of negative space
+Concrete type, color, asset and icon choices at display size
+Recurring components, state ownership and delivery constraints
+Observable visual gain and evidence that could disprove it
 ```
-
-Before building, set the primary reading task, one product-specific detail, actual color roles and type sizes for labels, numbers and Chinese/Latin text. When there is a real tradeoff, compare plausible arrangements using the same content, brand constraints, viewport and implementation cost. Select the one that makes the task easiest without dropping information. Deliver one choice unless the user requests alternatives. Multiple renders or a style vote are unnecessary.
-
-For redesigns use [the original as a baseline](references/visual-craft.md#use-the-original-as-a-visual-baseline) and [compare at the same size](references/quality-gate.md#visual-improvement-evidence). Check whether the graphic emphasis agrees with the decision. If the task is to recover revenue, ranking by shortfall and drawing bars by attainment can point to different stores.
-
-Choose groupings from content relationships, then implement them with the project's components and tokens. Verify that each prominent treatment earns its weight. Keep project identity in typography, assets or meaningful structure. A visual resemblance does not prove use of a particular component library.
 
 ## Preserve decisions and learn from feedback
 
@@ -106,7 +103,7 @@ When the user supplies examples, corrects a result, or asks to improve the skill
 
 ## 4. Validate one screen before expanding
 
-Name the question or action the first viewport must support. Render a representative screen with realistic content. Locate the evidence or action without relying on the design explanation. Check whether a long name, missing value or narrower container changes the reading order. If so, correct the grouping or emphasis and inspect again.
+Name the first impression and the question or action the first viewport must support. Render a representative screen with realistic content. Locate the evidence or action without relying on the design explanation. Check whether a long name, missing value or narrower container changes the reading order. If the hierarchy breaks, correct the grouping or emphasis and inspect again. A different device may warrant a different reading path.
 
 Before expanding, verify a structurally different screen when the first cannot exercise the shared system. Reuse validated components, tokens and shared state without forcing different tasks into one layout.
 
@@ -128,7 +125,7 @@ Keep utility icons familiar and coherent. Brand-bearing category or feature icon
 
 Use [quality-gate.md](references/quality-gate.md) for the requested medium. Inspect the actual render and relevant [stress states](references/layout-decisions.md#动态内容与交付分层). Exercise only requested interactions. For standalone HTML use the applicable `scripts/check-desktop.cjs` or `scripts/check-mobile.cjs` with Node and Playwright. If unavailable, use the host browser and distinguish manual checks from script results. Check visible content against its source independently of layout tests.
 
-Fix introduced major defects and repeat affected checks. If the same repair fails twice, revisit the layout or state model instead of accumulating overrides. Stop when the requested scope passes its applicable checks.
+Fix task failures and visual regressions before delivery. Repeat affected checks. If the same repair fails twice, revisit the layout or state model instead of accumulating overrides. Stop when the requested scope passes its applicable checks.
 
 Deliver the artifact, concise verification and material gaps. Give references when they support a decision. Distinguish exercised behavior, visual inspection and unverified capabilities. When modifying this skill evaluate meaningful behavior with [evaluation-briefs.md](examples/evaluation-briefs.md). Ordinary delivery does not require that benchmark.
 
