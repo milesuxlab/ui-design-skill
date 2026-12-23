@@ -5,18 +5,9 @@ description: 设计和优化手机 App、移动 Web、PC SaaS 后台与 Dashboar
 
 # UI App & PC SaaS Design
 
-Treat visual quality as a primary outcome of design work. Keep scope, factual fidelity and usability intact. Among viable compositions, favor the one with the strongest art direction, hierarchy and finish in the actual render. Fitting more content or passing automated tests cannot establish that choice.
+**Choose by visual quality first.** For original designs and redesigns, pursue the most compelling composition that serves the brief. Start from what should hold the eye. Let scale, rhythm, typography, color and imagery carry the idea. Judge the actual render against the strongest relevant work, even if it is an earlier draft.
 
-For new screens and redesigns, follow [visual direction](references/design-decision.md) before building and [inspect the composition](references/quality-gate.md#visual-improvement-evidence) before delivery, even for static HTML. Apply this to the affected region only for a small edit.
-
-## Hard Rules
-
-1. **Deliver the requested medium**: never silently substitute a flat image for an editable/interactive page, or HTML for a native app or editable Figma file.
-2. **Validate one representative screen first**: before expanding multi-screen work, render and verify the primary screen at its target viewport.
-3. **Assign reference roles before borrowing**: distinguish business/content source, required reproduction, selective evidence, and quality benchmark; never copy a benchmark blindly.
-4. **Preserve accepted scope and identity**: for local revisions, change only the affected region and shared dependencies; do not rebuild accepted screens or invent unrequested features.
-5. **Keep project values out of global templates**: derive colors, type scales, layout order, and components from the current product and content relationships, not a default AI skin.
-6. **Report honest evidence levels**: strictly separate exercised behavior, visual inspection, and unverified gaps; never claim a check passed without running it.
+Honor the requested medium, content, scope, accessibility and essential behavior. Respect faithful reproduction and local edits. Use the guides below selectively. They are tools for solving visible problems, not a checklist for inventing requirements. Do not optimize for component count, page height, decorative richness or novelty.
 
 ## Route the request and deliverable
 
@@ -65,9 +56,7 @@ Resolve ordinary gaps with conservative, reversible defaults and record material
 
 Read [interaction-model.md](references/interaction-model.md) when screens share data, filters affect other views, forms save, or operations run asynchronously. Define state ownership and visible effects before implementing handlers. Include loading, empty, error, permission, offline, or destructive states only where relevant. Keep demo operations distinguishable from live integrations.
 
-## Separate reusable method from project design
-
-Keep brand values and layout decisions in the current project. When using references, distinguish business facts, required fidelity, selective borrowing and quality benchmarks. For independent work derive the composition from the brief. A benchmark already seen cannot support a blind comparison. Resolve ambiguity from context unless the outcome would materially change.
+Keep case-specific decisions in the project. Distinguish content sources, reproduction targets and visual references.
 
 ## 2. Inspect references that resolve the design decision
 
@@ -81,9 +70,7 @@ For a constrained editor or third-party BI reporting platform (e.g., PowerBI/Tab
 
 ## 3. Make concrete visual decisions
 
-For open briefs, consult applicable [personal preferences](references/case-learning.md#personal-preferences) when available and choose the [visual direction](references/design-decision.md#用真实内容试构图) from real content. Compare materially different arrangements when the choice changes the experience. Calibrate [typography, color and finish](references/visual-craft.md) on a representative slice. Keep exploration internal and deliver one selected result unless alternatives are requested.
-
-Current instructions and project constraints govern. A local fix or faithful reproduction needs only the relevant craft checks.
+Consider [personal preferences](references/case-learning.md#personal-preferences) within their scope. Set the [visual direction](references/design-decision.md) before selecting components. Use [craft guidance](references/visual-craft.md) where useful. A clear idea can go straight to rendering. Explore a competing layout only when it resolves a meaningful choice. Deliver the selected result unless alternatives are requested.
 
 ## Preserve decisions and learn from feedback
 
@@ -93,9 +80,7 @@ When the user supplies examples, corrects a result, or asks to improve the skill
 
 ## 4. Validate one screen before expanding
 
-Name the first impression and the question or action the first viewport must support. Render a representative screen with realistic content. Locate the evidence or action without relying on the design explanation. Check whether a long name, missing value or narrower container changes the reading order. If the hierarchy breaks, correct the grouping or emphasis and inspect again. A different device may warrant a different reading path.
-
-Before expanding, verify a structurally different screen when the first cannot exercise the shared system. Reuse validated components, tokens and shared state without forcing different tasks into one layout.
+Render a representative view with real content. [Inspect it at the target size](references/quality-gate.md#visual-improvement-evidence) before extending the system. Check another structure if the first leaves an important design question unresolved.
 
 ## 5. Produce the requested artifact
 

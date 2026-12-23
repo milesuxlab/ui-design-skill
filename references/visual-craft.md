@@ -66,14 +66,6 @@ Treat motion as interaction feedback: relate source and destination, show a stat
 
 For iteration and delivery follow [screen validation](../SKILL.md#4-validate-one-screen-before-expanding).
 
-## Applying the design contract
-
-Record actual values and brief reasons in the project artifact or notes, not unresolved placeholders. For an established system, reference existing tokens and record only changed decisions. This is an internal working record, not a user approval gate. The examples above help resolve the choices.
-
 ## Color token discipline
 
-For authored HTML/CSS, define color values centrally in CSS custom properties. Component rules, pseudo-elements, states, gradients, shadows, and inline styles must reference semantic variables rather than introduce literal hex, RGB, or HSL values. SVG icons should normally inherit `currentColor`; `transparent` and inheritance keywords may be used directly. Existing images and third-party asset internals need not be rewritten into tokens.
-
-Use roles such as `--surface`, `--surface-nav`, `--ink`, `--text-secondary`, `--action-primary`, `--border`, and applicable status colors. Name by role rather than an incidental color. Derive a suitable navigation surface and separator from the project's palette; do not impose the paper prototype's colors on other apps. Provide an opaque fallback when blur is unavailable. Tokenization does not prove contrast or visual distinction: inspect the resolved colors in each supported appearance.
-
-For native implementations, use the existing theme or semantic color mechanism instead of prescribing CSS variables. Preserve user-specified branding and avoid unrelated token migrations during a local edit.
+Follow the project's theme conventions. Centralize recurring roles such as surfaces, text, accents and states where they help consistency. Allow custom illustration, data graphics and optical adjustments when the composition benefits. Check the resolved result in supported appearances. Keep local changes local.
