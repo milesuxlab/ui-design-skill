@@ -1,6 +1,6 @@
 ---
 name: ui-design-skill
-description: 设计和优化手机 App、移动 Web、PC SaaS 后台与 Dashboard（iOS、Android、工作台、数据看板）。用于截图重设计、跨端报表适配、静态 HTML、交互原型、可编辑 Figma 稿及项目实现。重点优化构图、品牌视觉、图表表达、字体与细节，按目标设备实看成稿。纯评审优先走评审流程，营销海报与纯指标文档另选。
+description: 设计和优化手机 App、移动 Web、PC SaaS 后台与 Dashboard（iOS、Android、工作台、数据看板）。用于截图重设计、跨端报表适配、静态 HTML、交互原型、可编辑 Figma 稿及项目实现。重点优化构图、视觉节奏、品牌表达、图表和排版，在目标设备尺寸下看成稿并择优。纯评审优先走评审流程，营销海报与纯指标文档另选。
 ---
 
 # UI App & PC SaaS Design
@@ -81,19 +81,9 @@ For a constrained editor or third-party BI reporting platform (e.g., PowerBI/Tab
 
 ## 3. Make concrete visual decisions
 
-Apply [visual craft](references/visual-craft.md) to the selected direction. For redesigns use [the original as a baseline](references/visual-craft.md#use-the-original-as-a-visual-baseline). Preserve its strongest visual relationships unless the user wants them changed. When uncertain, test the disputed composition or detail with real content before committing. Deliver one selected result unless alternatives were requested.
+For open briefs, consult applicable [personal preferences](references/case-learning.md#personal-preferences) when available and choose the [visual direction](references/design-decision.md#用真实内容试构图) from real content. Compare materially different arrangements when the choice changes the experience. Calibrate [typography, color and finish](references/visual-craft.md) on a representative slice. Keep exploration internal and deliver one selected result unless alternatives are requested.
 
-Use the relevant prompts below internally. Let the composition drive the components. Retain project-specific choices in existing project notes, styles or tokens when useful.
-
-```text
-Audience, task, device and medium
-Source roles, brand evidence and visual strengths to protect
-What the eye sees first, follows next and returns to
-Dominant element, scale contrast, rhythm and use of negative space
-Concrete type, color, asset and icon choices at display size
-Recurring components, state ownership and delivery constraints
-Observable visual gain and evidence that could disprove it
-```
+Current instructions and project constraints govern. A local fix or faithful reproduction needs only the relevant craft checks.
 
 ## Preserve decisions and learn from feedback
 
@@ -117,9 +107,7 @@ For a design or build, create and inspect the visible artifact. On a static view
 
 For campaign art, prominent merchandising images, or branded illustrations, read [raster-assets.md](references/raster-assets.md). Reuse suitable supplied/project assets first. When a prominent image needs a new medium decision, inspect relevant category examples where available. Decide subject, medium, crop, material, and detail from the product purpose; no universal illustration or photography default. Keep unavailable final assets explicitly provisional.
 
-Choose icon use and placement from the project's design system, functional semantics, and hierarchy. Reuse suitable project assets or user-specified libraries, then a coherent established SVG library. Preserve accepted icons in existing projects. When heading icons are requested or established by the project, implement them in the delivered headings; a benchmark reference alone does not require copying that treatment. Keep sizes, spacing, weight and color consistent with the project's typography, and inspect alignment at actual display size. Preserve SVG vectors and report the actual asset source; do not substitute emoji for functional icons or claim assets were retrieved when they were not.
-
-Keep utility icons familiar and coherent. Brand-bearing category or feature icons may use a coordinated generated raster set when that visual direction is needed; preserve established assets and system-dependent vector behavior. Define a shared visual grammar and verify the set at its actual size. Do not generate decorative assets solely to fill a standard list or settings screen. Follow the available image tool's instructions and report only verifiable tool/model claims.
+Follow the [icon guidance](references/visual-craft.md#turn-direction-into-tokens) for new icon sets. Preserve supplied assets and requested heading icons, keep vectors editable and report actual sources. Do not use emoji for functional controls.
 
 ## 6. Verify and deliver
 

@@ -39,11 +39,17 @@ git clone https://github.com/milesuxlab/ui-design-skill.git ~/.codex/skills/ui-d
 完成后实际打开页面，检查布局和操作流程。
 ```
 
+## 选稿和个人偏好
+
+开放任务有关键取舍时，先用相同内容试排不同方向，实看争议区域后选稿。字体、色彩和材质细节见[视觉细节指南](references/visual-craft.md)。复刻和局部调整沿用已确定的方向。
+
+可选的本地偏好文件位于 `~/.codex/design-preferences/ui-design-skill.md`，缺失时照常工作。按[个人偏好规则](references/case-learning.md#personal-preferences)区分长期偏好、单个项目约束和未确认的观察。个人记录随本机保存，不随此仓库分发。
+
 ## 如何判断视觉升级
 
 先看整页能否形成明确印象，再看实际尺寸下的字体、图像、间距与细节。改版时把新旧稿放在相同内容和尺度下，逐项检查原稿哪些视觉优势被保留、哪里有可见改善、哪里可能退步。信息完整、操作可用和自动检查通过是交付基础，无法直接证明哪一稿更好看。
 
-遇到取舍时先试最影响观感的部分，默认只交付选定稿。可以在[视觉选稿方法](references/design-decision.md)看具体判断，在[视觉验收](references/quality-gate.md#visual-improvement-evidence)看如何复核。
+判断构图时，先找需要同时看到的内容，再看重复与停顿是否跟随任务变化。暂时弱化装饰，观察主体和分组能否成立，再回到完整画面检查品牌表达。从首屏读到正文，确认原先容易比较的内容没有被拆散。默认只交付选定稿。可以在[视觉选稿方法](references/design-decision.md)看具体判断，在[视觉验收](references/quality-gate.md#visual-improvement-evidence)看如何复核。
 
 ## 它改变什么
 

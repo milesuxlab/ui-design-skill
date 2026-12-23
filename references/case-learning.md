@@ -17,13 +17,13 @@ A useful record contains:
 
 Collection membership is not approval. An agent saying “this is better” is not user acceptance. Keep favorable and unfavorable examples together when they explain the same decision.
 
-## Store at the right scope
+## Personal preferences
 
-Project facts and task-specific preferences stay in project notes. When the user explicitly feeds a case to the skill or asks to remember the lesson, add or update a concise case reference and link it from a case index created when the first retained case exists. Read relevant cases on demand by task/failure type, rather than loading every case for every page. Do not rewrite SKILL.md after every reaction or create empty case folders in advance.
+When a visual choice is open, read relevant entries in the optional user-local file `~/.codex/design-preferences/ui-design-skill.md` if available. Skip silently if absent. Use only the relevant scope. Current instructions and confirmed project requirements outweigh remembered taste.
 
-Use a reusable main-workflow rule only for a demonstrated recurring decision error or an explicit general user preference. Preserve context for a single case. For example, “these bars reduced sales-report readability” does not mean charts are prohibited, and “preserve this pale-blue header” does not establish a global App palette.
-
-Saving a skill case does not authorize modifying Eagle metadata, reorganizing the library, or sending assets to another service. Use those destinations when the user requests them.
+- Keep the current task's choices with that project. A question, a collection item, silence or the agent's own judgment does not establish a preference. A rejected treatment on one screen does not ban it elsewhere.
+- When asked to remember or maintain preferences, keep one concise entry per decision with scope, preference, evidence from the user, and exceptions. Separate approved and rejected examples, transferable lessons and benchmarks. Omit empty categories. Replace superseded entries in the affected scope. If evidence conflicts, leave the choice open.
+- Keep personal records outside the distributed skill. Do not copy private references into shared repositories, alter an asset library or publish material as a side effect. Ordinary design requests use available context without rewriting the skill. Promote a method into shared guidance only on a maintenance task with evidence it transfers.
 
 ## Practice only when it answers a question
 
