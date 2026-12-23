@@ -13,17 +13,17 @@ A product UI design skill for Antigravity, Codex, Claude Code, Cursor, and compa
 需要 Node.js 和 npm。使用 [Skills CLI](https://github.com/vercel-labs/skills) 安装，按提示选择 Agent 和安装范围：
 
 ```bash
-npx skills add benzhouwufannao/ui-design-skill
+npx skills add milesuxlab/ui-design-skill
 ```
 
 也可直接克隆到对应 Agent 的全局 Skills 目录（支持 Antigravity、Codex、Claude Code 等）：
 
 ```bash
 # Antigravity
-git clone https://github.com/benzhouwufannao/ui-design-skill.git ~/.gemini/config/skills/ui-design-skill
+git clone https://github.com/milesuxlab/ui-design-skill.git ~/.gemini/config/skills/ui-design-skill
 
 # Codex
-git clone https://github.com/benzhouwufannao/ui-design-skill.git ~/.codex/skills/ui-design-skill
+git clone https://github.com/milesuxlab/ui-design-skill.git ~/.codex/skills/ui-design-skill
 ```
 
 安装整个目录，包括 `references/`；只复制 `SKILL.md` 会缺少按需加载的指南。已有同名目录时，请先检查原内容，避免重复安装。
@@ -156,7 +156,7 @@ node scripts/check-mobile.cjs /path/to/page.html --out /path/to/check-output \
 
 ## 给出有效反馈
 
-欢迎通过 [Issues](https://github.com/benzhouwufannao/ui-design-skill/issues) 提供问题或使用案例。请尽量包含：任务原文、Agent/模型、目标平台、输入截图、实际结果和你期望改善的位置。请先移除客户信息、凭据及不便公开的数据。
+欢迎通过 [Issues](https://github.com/milesuxlab/ui-design-skill/issues) 提供问题或使用案例。请尽量包含：任务原文、Agent/模型、目标平台、输入截图、实际结果和你期望改善的位置。请先移除客户信息、凭据及不便公开的数据。
 
 有价值的反馈不只是“好看/不好看”：例如“375px 下同比太小”“表格堆叠后无法跨行比较”“参考只用于对照却被复刻”，更容易转化为可复用改进。
 
