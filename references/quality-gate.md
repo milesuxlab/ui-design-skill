@@ -36,7 +36,7 @@ For design-only documents, inspect the specified journey, component states, and 
 
 ## Desktop HTML checks
 
-Use the skill directory as the working directory or call the script by absolute path. It uses an existing Node and Playwright setup. With installed Chrome:
+Use the skill directory as the working directory or call the script by absolute path. It uses an existing Node and Playwright setup—do not install Playwright or browser binaries during a design task. If scripts or Chrome are unavailable or blocked by the host sandbox, switch immediately to the host browser for target-size visual inspection and record script checks as unverified. With installed Chrome:
 
 ```bash
 node scripts/check-desktop.cjs /path/to/report.html --channel chrome --out /path/to/evidence

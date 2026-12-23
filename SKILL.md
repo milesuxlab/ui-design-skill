@@ -22,7 +22,7 @@ Select the task and medium independently. A screenshot supplies evidence. It doe
 | One product spanning mobile and PC | Establish a shared task/data/state contract, then choose the [layout and device-specific reading path](references/layout-decisions.md#跨端是同一个任务不是同一张画布) for each viewport. Verify both before propagating the system. |
 | New mobile report or desktop-to-mobile report adaptation | Read [mobile-reports.md](references/mobile-reports.md) → identify visible metrics, calculation grain, and comparison relationships → choose the first-view decision and any drill-down → validate the representative screen in §4 and verify the displayed data independently |
 | Screenshot / reference | For replication preserve specified geometry and content. For redesign inventory required content first, identify what can change and compare the result at matched scale. |
-| Review only | Use review-ui-design if available for standalone reviews, respecting the requested depth. Otherwise use evidence → prioritized findings and corrections; do not implement a rebuild |
+| Review only | Use an installed dedicated UI review skill (such as `review-ui-design` or `frontend-design-review`) if available for standalone reviews, respecting the requested depth. Otherwise use evidence → prioritized findings and corrections; do not implement a rebuild |
 | Prototype-to-code handoff | Inspect prototype source and behavior → map to existing components/state/data → implement and verify the requested scope |
 | Portfolio | Improve product logic and screen selection before presentation; do not invent research or outcomes |
 

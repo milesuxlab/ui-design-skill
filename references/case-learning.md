@@ -19,7 +19,7 @@ Collection membership is not approval. An agent saying “this is better” is n
 
 ## Personal preferences
 
-When a visual choice is open, read relevant entries in the optional user-local file `~/.codex/design-preferences/ui-design-skill.md` if available. Skip silently if absent. Use only the relevant scope. Current instructions and confirmed project requirements outweigh remembered taste.
+When a visual choice is open, prefer accepted rules in the current project or workspace asset library first, then read relevant entries in an optional user-local preference file (such as `~/.codex/design-preferences/ui-design-skill.md`) if accessible in the host environment. Skip silently if absent or restricted. Use only the relevant scope; keep cross-project personal taste separate from project or brand asset libraries. Current instructions and confirmed project requirements outweigh remembered taste.
 
 - Keep the current task's choices with that project. A question, a collection item, silence or the agent's own judgment does not establish a preference. A rejected treatment on one screen does not ban it elsewhere.
 - When asked to remember or maintain preferences, keep one concise entry per decision with scope, preference, evidence from the user, and exceptions. Separate approved and rejected examples, transferable lessons and benchmarks. Omit empty categories. Replace superseded entries in the affected scope. If evidence conflicts, leave the choice open.
