@@ -22,6 +22,8 @@ Record image source/type and intended crop. Keep interface text, prices, labels,
 
 ## Verify
 
+For newly reconstructed or edited layered artwork, test one representative module in a temporary copy before scaling: move a title, hide or move the hero artwork, edit a label or recolor a vector shape. The underlying background and neighbors must remain intact; a cutout limited to the original title position, embedded bitmap pretending to be an editable vector, or duplicate flattened label fails the corresponding editability requirement. Reconstruct occluded regions when needed and keep the original artwork unchanged. Use the same test on a representative instance or variant if components are part of delivery; restore the copy after checking. Do not require vector reconstruction for intentionally raster imagery.
+
 Export every changed key screen at intended size and inspect the export independently from the editor canvas. Check actual-size legibility, content cropping, icon recognition, repeated component consistency, text growth risk, and contrast. Use grayscale or slight blur when useful to diagnose hierarchy and visual weight, rather than repeating them for unrelated functional changes. A valid export, clean layer tree, or accessible file does not by itself establish visual quality.
 
 A design-only request needs understandable navigation and state specifications, not a working backend or simulated application engine. Add prototype connections when interactive design is requested. Inspect actual connections and operate them where the editor supports it; screenshots alone cannot establish that a flow works.

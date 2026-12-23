@@ -21,6 +21,12 @@ Assign roles on the actual surfaces. A large tinted panel can overpower a satura
 | Surfaces | Match edge contrast to grouping. For inset shapes compare the inner curve with the outer radius minus the inset. Keep light direction consistent across depth, highlights and texture. Temporarily remove an effect and retain it only for legible hierarchy or deliberate material character. |
 | Images and marks | Compose crop, gaze, direction and copy together. Check narrow and wide crops for clipped subjects or tangencies. Compare visible stroke weight, padding and optical centers at actual size. |
 
+### Check readability without flattening the brand
+
+For web UI, use the [WCAG 2.2 text contrast](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html) and [non-text contrast](https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html) criteria as a practical baseline: ordinary informative text 4.5:1, qualifying large text 3:1, and required visual cues for controls/states and meaningful graphics 3:1 against adjacent colors, subject to the criteria's exceptions. Do not round an insufficient ratio up. Test actual enabled/selected/pressed states against their own surface; for gradients or transparent overlays consider the least contrasting area behind the label, not a sampled average. Do not infer compliance from these few checks.
+
+When an accent-colored surface has insufficient label contrast, first try changing just the foreground role; compare the original and correction at target size. Preserve the principal brand color, illustration, spacing and geometry if the issue is only label readability. For example, white text on #F6A623 has about 2.02:1 contrast; dark #382813 on that same fill has about 7.02:1. These are diagnostic examples, not global tokens.
+
 ## Diagnose template bias and iterate
 
 Mentally exchange the content for another product. If a generic masthead, uniform panels, badges or decorative captions dictate the page, find the grouping or emphasis that conflicts with the actual task. Check whether repeated titles, metadata or marks provide orientation where they appear. Remove a redundant layer or change the dominant span, then inspect whether boundaries and meaning survive. Reuse familiar structures where comparison, convention or an established system benefits. Do not impose a visual blacklist or add novelty to pass this check.

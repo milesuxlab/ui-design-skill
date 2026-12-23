@@ -117,7 +117,9 @@ async function inspectPage(browser, options, width, scale) {
   page.on('pageerror', error => errors.push(error.message));
   try {
     const url = /^https?:\/\//.test(options.input) ? options.input : pathToFileURL(path.resolve(options.input)).href;
-    await page.goto(url, { waitUntil: 'load' });
+    const response = await page.goto(url, { waitUntil: 'load' });
+    // HTTP error pages can be perfectly laid out; they are not the requested screen.
+    if (response && !response.ok()) errors.push('HTTP ' + response.status());
     await page.evaluate(async () => { await document.fonts.ready; document.documentElement.style.setProperty('scroll-behavior', 'auto', 'important'); document.body.style.setProperty('scroll-behavior', 'auto', 'important'); });
     const textScaleEvidence = await page.evaluate(scale => {
       // 先快照全部字号，再修改，避免继承导致逐层放大。

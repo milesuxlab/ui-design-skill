@@ -5,6 +5,7 @@ const fs = require('node:fs/promises');
 const os = require('node:os');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
+const http = require('node:http');
 const { chromium } = require('../playwright-runtime.cjs');
 const { parseArgs, inspectPage, inspectBottom, inspectDialog, hasFailure, run } = require('../check-mobile.cjs');
 const fixture = path.join(__dirname, 'fixtures/mobile-check.html');
@@ -112,6 +113,23 @@ test('弹窗超出视口会被标记失败', async () => {
   assert.equal(c.dialog.status, 'fail');
   assert.equal(c.dialog.bounds.fits, false);
   assert.equal(hasFailure(c), true);
+});
+
+test('HTTP 错误页不能因布局正常而通过，正常响应保持通过', async () => {
+  const server = http.createServer((req, res) => {
+    res.writeHead(req.url === '/missing' ? 404 : 200, { 'Content-Type': 'text/html; charset=utf-8' });
+    res.end('<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><p>测试页面</p>');
+  });
+  await new Promise((resolve, reject) => { server.once('error', reject); server.listen(0, '127.0.0.1', resolve); });
+  try {
+    const base = 'http://127.0.0.1:' + server.address().port;
+    const good = await inspectPage(browser, { input: base + '/ok', height: 740, out: output }, 375, 1);
+    assert.equal(hasFailure(good), false);
+    const bad = await inspectPage(browser, { input: base + '/missing', height: 740, out: output }, 375, 1);
+    assert.equal(bad.horizontalOverflow, false);
+    assert.ok(bad.errors.includes('HTTP 404'));
+    assert.equal(hasFailure(bad), true);
+  } finally { await new Promise(resolve => server.close(resolve)); }
 });
 
 test('运行时错误进入失败报告，报告文件可供后续比对', async () => {

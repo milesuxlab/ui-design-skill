@@ -30,6 +30,19 @@ These are examples, not features to add to every app. Use the project's existing
 - Specify what back, cancel, sheet dismissal, and interruption do to drafts. Do not make an unchanged form trigger an unnecessary confirmation.
 - Permissions are requested at the relevant action. Where possible, refusal leaves an alternate route. Simulated permissions in a prototype must not be described as working OS integration.
 
+## Empty state design
+
+Choose the visual treatment from the cause of the empty state, not from the illustration style. Distinguish absence of records from a filter returning no results, failed loading, and missing permission. A valid numeric zero is content, not a missing record.
+
+| Cause | Explanation and next action when supported | Visual treatment |
+|---|---|---|
+| First use / no records | Explain the purpose; offer a meaningful first action | A small product-specific visual can help onboarding |
+| Filtered empty | Retain the applied scope; clear or adjust filters | Quiet and compact, keep the search/filter context visible |
+| Load failure | State that data could not be loaded; retry without losing scope | Visually distinct from a genuine empty result; never display stale totals as current |
+| No permission | Explain only the verified restriction and available route | No invented access request or implied data failure |
+
+The same empty-state component can vary the message, purposeful visual, and available action; it need not reuse an identical large illustration for every cause. If illustration adds no explanation, omit it. In a workbench, keep the surrounding table/filter context when it helps recovery. In a phone flow, test the result at actual width with long text and retain the primary action. Do not create unrelated states solely to fill a collection.
+
 ## Mobile interaction details
 
 Provide tap-accessible details for charts and gestures; do not rely on hover. Use accessible names, selected/expanded state, and meaningful focus order. Preserve appropriate native back and scroll behavior. Keep input and its main action reachable when the keyboard opens; a browser resize is not proof of native keyboard handling.
